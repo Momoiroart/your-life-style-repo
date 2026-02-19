@@ -1,0 +1,22 @@
+# Your Life Style — .gitignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Roblox Studio auto-generated
+*.rbxlx.lock
+*.rbxl.lock
+
+# Local editor config
+.vscode/
+.idea/
+
+# Node / build tools (if used for site)
+node_modules/
+dist/
+.env
+
+# Temporary files
+*.tmp
+*.log

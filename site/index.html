@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Life Style — Interactive Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --blush: #F4A7B9;
+    --rose: #E07A9B;
+    --sage: #7BAD87;
+    --mint: #D4EDDA;
+    --lav: #C9B8E8;
+    --deep-lav: #9B7FD4;
+    --peach: #FFCBA4;
+    --gold: #F5C842;
+    --sky: #B8D8F0;
+    --dark: #3D2B3D;
+    --muted: #7A6B7A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero-bg {
+    background: linear-gradient(180deg, #FFF0FA 0%, #FFF8F0 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 24px 60px;
+    text-align: center;
+  }
+
+  /* Decorative blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  .blob-1 { width: 400px; height: 400px; background: var(--blush); top: -120px; left: -100px; }
+  .blob-2 { width: 300px; height: 300px; background: var(--lav); bottom: -60px; right: -80px; }
+  .blob-3 { width: 200px; height: 200px; background: var(--gold); top: 50px; right: 10%; }
+
+  .hero-bg .badge {
+    display: inline-block;
+    background: var(--dark);
+    color: var(--cream);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 20px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-bg h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(42px, 9vw, 88px);
+    line-height: 1.0;
+    color: var(--dark);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-bg h1 em {
+    color: var(--rose);
+    font-style: normal;
+  }
+
+  .tagline {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(18px, 4vw, 26px);
+    color: var(--muted);
+    margin-top: 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-ctas {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-primary {
+    background: var(--rose);
+    color: white;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 14px 32px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Nunito', sans-serif;
+    box-shadow: 0 6px 20px rgba(224,122,155,0.35);
+  }
+
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(224,122,155,0.4); }
+
+  .btn-secondary {
+    background: white;
+    color: var(--dark);
+    font-weight: 800;
+    font-size: 15px;
+    padding: 14px 32px;
+    border-radius: 30px;
+    border: 2px solid var(--blush);
+    cursor: pointer;
+    transition: transform 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .btn-secondary:hover { transform: translateY(-3px); background: var(--blush); color: white; }
+
+  /* ===== DEMO SECTION ===== */
+  .demo-section {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 24px;
+  }
+
+  .demo-label {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .demo-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 36px;
+  }
+
+  /* Game mock UI */
+  .game-window {
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.15), 0 0 0 2px var(--blush);
+    position: relative;
+  }
+
+  .game-titlebar {
+    background: var(--dark);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot-btn { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-close { background: #FF6B6B; }
+  .dot-min { background: #FFD93D; }
+  .dot-max { background: #6BCB77; }
+
+  .game-titlebar span {
+    margin-left: 12px;
+    font-size: 13px;
+    color: #888;
+    font-weight: 600;
+  }
+
+  .game-body {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    min-height: 480px;
+  }
+
+  @media (max-width: 700px) {
+    .game-body { grid-template-columns: 1fr; }
+    .game-panel { display: none; }
+  }
+
+  /* Scene */
+  .game-scene {
+    position: relative;
+    overflow: hidden;
+    min-height: 480px;
+  }
+
+  /* Sky gradient changes with time */
+  .scene-bg {
+    position: absolute;
+    inset: 0;
+    transition: background 2s ease;
+  }
+
+  .scene-bg.morning { background: linear-gradient(180deg, #FFD9A8 0%, #FFB8C8 40%, #C8E6F0 100%); }
+  .scene-bg.afternoon { background: linear-gradient(180deg, #87CEEB 0%, #B8D8F0 40%, #C8E6D8 100%); }
+  .scene-bg.evening { background: linear-gradient(180deg, #FF8C6B 0%, #FFB847 30%, #C46090 70%, #3D2060 100%); }
+  .scene-bg.night { background: linear-gradient(180deg, #1A0D2E 0%, #2D1B5C 40%, #1A0D3D 100%); }
+
+  /* Ground */
+  .ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(180deg, #8DB596 0%, #6B9E76 100%);
+    border-top: 3px solid #5A8A65;
+  }
+
+  /* NPC sprite (emoji-based) */
+  .npc-sprite {
+    position: absolute;
+    bottom: 110px;
+    font-size: 52px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    animation: bobNPC 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  }
+
+  .npc-sprite:hover { transform: scale(1.15); }
+
+  @keyframes bobNPC {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* House */
+  .house {
+    position: absolute;
+    bottom: 112px;
+    right: 30px;
+    font-size: 80px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+  }
+
+  /* Clouds */
+  .cloud {
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.85;
+    animation: driftCloud linear infinite;
+  }
+
+  @keyframes driftCloud {
+    from { transform: translateX(-60px); }
+    to { transform: translateX(calc(100vw + 60px)); }
+  }
+
+  /* Stars for night */
+  .star {
+    position: absolute;
+    color: white;
+    font-size: 10px;
+    opacity: 0;
+    transition: opacity 1s;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* HUD */
+  .hud {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 10;
+  }
+
+  .hud-card {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .energy-bar {
+    width: 80px;
+    height: 7px;
+    background: #EDE0ED;
+    border-radius: 4px;
+    overflow: hidden;
+    display: inline-block;
+  }
+
+  .energy-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 4px;
+    transition: width 0.8s ease;
+  }
+
+  /* Dialogue box */
+  .dialogue-box {
+    position: absolute;
+    bottom: 20px;
+    left: 14px;
+    right: 14px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 18px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    border: 2px solid var(--blush);
+    z-index: 10;
+    animation: slideUpBox 0.4s ease;
+  }
+
+  @keyframes slideUpBox {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .dialogue-box.hidden { display: none; }
+
+  .speaker {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--rose);
+    margin-bottom: 6px;
+  }
+
+  .dialogue-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.5;
+    min-height: 38px;
+  }
+
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .choice-btn {
+    background: var(--cream);
+    border: 2px solid var(--blush);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.2s, border-color 0.2s, transform 0.1s;
+  }
+
+  .choice-btn:hover {
+    background: var(--blush);
+    color: white;
+    border-color: var(--rose);
+    transform: translateX(4px);
+  }
+
+  /* Panel */
+  .game-panel {
+    background: #FFF0FA;
+    border-left: 2px solid var(--blush);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .panel-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 16px;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  /* Day counter */
+  .day-display {
+    background: var(--dark);
+    color: var(--cream);
+    border-radius: 16px;
+    padding: 12px 16px;
+    text-align: center;
+  }
+
+  .day-display .day-num {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    color: var(--gold);
+  }
+
+  .day-display .day-label { font-size: 11px; color: #AAA; font-weight: 700; letter-spacing: 1px; }
+
+  .day-display .time-of-day {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* Activities */
+  .activity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .act-btn {
+    background: white;
+    border: 2px solid #E8D5E8;
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.2s;
+    color: var(--dark);
+  }
+
+  .act-btn:hover:not(:disabled) {
+    border-color: var(--rose);
+    background: #FFF0F5;
+    transform: scale(1.04);
+  }
+
+  .act-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .act-btn .act-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+  .act-cost { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  /* Relationship trackers */
+  .rel-track { }
+  .rel-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #EDD8ED;
+  }
+
+  .rel-row:last-child { border-bottom: none; }
+  .rel-name { font-size: 13px; font-weight: 700; flex: 1; }
+  .rel-mini-bar { width: 60px; height: 6px; background: #EDE0ED; border-radius: 3px; overflow: hidden; }
+  .rel-mini-fill { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
+  .rel-num { font-size: 12px; font-weight: 800; width: 30px; text-align: right; }
+
+  /* Sleep button */
+  .sleep-btn {
+    background: var(--dark);
+    color: var(--cream);
+    border: none;
+    border-radius: 14px;
+    padding: 12px;
+    font-family: 'Pacifico', cursive;
+    font-size: 15px;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .sleep-btn:hover { transform: scale(1.03); background: #5A3D5A; }
+
+  /* Notification popup */
+  .notif {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--dark);
+    color: var(--cream);
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .notif.show { transform: translateX(0); }
+
+  /* ===== FEATURE STRIPS ===== */
+  .features {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .feat-card {
+    background: white;
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.07);
+    text-align: center;
+    border-top: 3px solid var(--blush);
+    transition: transform 0.2s;
+  }
+
+  .feat-card:nth-child(2) { border-top-color: var(--sage); }
+  .feat-card:nth-child(3) { border-top-color: var(--lav); }
+  .feat-card:nth-child(4) { border-top-color: var(--gold); }
+  .feat-card:hover { transform: translateY(-5px); }
+  .feat-card .icon { font-size: 32px; margin-bottom: 12px; }
+  .feat-card h4 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .feat-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ===== FOOTER ===== */
+  .showcase-footer {
+    background: var(--dark);
+    color: var(--cream);
+    text-align: center;
+    padding: 48px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .showcase-footer::before {
+    content: '🌸';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.05;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .showcase-footer h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    color: var(--blush);
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .showcase-footer p { color: #AAA; font-size: 14px; font-weight: 600; position: relative; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero-bg">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="badge">🎮 Interactive Showcase</div>
+  <h1>Olivia's <em>Life</em></h1>
+  <p class="tagline">Play through a day. Make a friend. Feel something.</p>
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">▶ Try the Demo</button>
+    <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">See Features</button>
+  </div>
+</div>
+
+<!-- GAME DEMO -->
+<div class="demo-section" id="demo">
+  <div class="demo-label">🎮 Live Game Preview</div>
+  <p class="demo-sub">Click NPCs to talk, pick activities, and try sleeping to end the day!</p>
+
+  <div class="game-window">
+    <div class="game-titlebar">
+      <div class="dot-btn dot-close"></div>
+      <div class="dot-btn dot-min"></div>
+      <div class="dot-btn dot-max"></div>
+      <span>Your Life Style — Day <span id="titleDay">1</span></span>
+    </div>
+
+    <div class="game-body">
+      <!-- Scene -->
+      <div class="game-scene">
+        <div class="scene-bg morning" id="sceneBg"></div>
+
+        <!-- Stars -->
+        <div class="star" style="top:15%;left:20%;animation-delay:0s">★</div>
+        <div class="star" style="top:25%;left:40%;animation-delay:0.7s">✦</div>
+        <div class="star" style="top:10%;left:65%;animation-delay:1.3s">★</div>
+        <div class="star" style="top:20%;left:80%;animation-delay:0.4s">✦</div>
+        <div class="star" style="top:35%;left:55%;animation-delay:1s">★</div>
+
+        <!-- Clouds -->
+        <div class="cloud" style="top:12%;animation-duration:18s;animation-delay:-5s">☁️</div>
+        <div class="cloud" style="top:22%;animation-duration:25s;animation-delay:-12s;font-size:28px">☁️</div>
+
+        <!-- Ground -->
+        <div class="ground"></div>
+
+        <!-- House -->
+        <div class="house">🏡</div>
+
+        <!-- NPCs -->
+        <div class="npc-sprite" style="left:15%" id="npcMaya" onclick="talkTo('maya')" title="Click to talk to Maya!">👧</div>
+        <div class="npc-sprite" style="left:38%;animation-delay:1s" id="npcLeo" onclick="talkTo('leo')" title="Click to talk to Leo!">🎨</div>
+
+        <!-- HUD -->
+        <div class="hud">
+          <div class="hud-card">
+            ⚡ <div class="energy-bar"><div class="energy-fill" id="energyFill" style="width:100%"></div></div>
+            <span id="energyNum">100</span>
+          </div>
+          <div class="hud-card" id="timeCard">🌅 Morning</div>
+          <div class="hud-card">📅 Day <span id="dayNum">1</span></div>
+        </div>
+
+        <!-- Dialogue box -->
+        <div class="dialogue-box hidden" id="dialogueBox">
+          <div class="speaker" id="dlgSpeaker">Maya</div>
+          <div class="dialogue-text" id="dlgText">...</div>
+          <div class="choices" id="dlgChoices"></div>
+        </div>
+      </div>
+
+      <!-- Panel -->
+      <div class="game-panel">
+        <!-- Day Display -->
+        <div class="day-display">
+          <div class="day-label">CURRENT DAY</div>
+          <div class="day-num" id="panelDay">1</div>
+          <div class="time-of-day" id="panelTime">🌅 Morning</div>
+        </div>
+
+        <!-- Activities -->
+        <div>
+          <div class="panel-title">✨ Activities</div>
+          <div class="activity-grid">
+            <button class="act-btn" onclick="doActivity('study')">
+              <span class="act-icon">📚</span>Study
+              <div class="act-cost">-20 ⚡</div>
+            </button>
+            <button class="act-btn" onclick="doActivity('hangout')">
+              <span class="act-icon">💬</span>Hang Out
+              <div class="act-cost">-15 ⚡</div>
+            </button>
+            <button class="act-btn" onclick="doActivity('rest')">
+              <span class="act-icon">😴</span>Rest
+              <div class="act-cost">+30 ⚡</div>
+            </button>
+            <button class="act-btn" onclick="doActivity('explore')">
+              <span class="act-icon">🗺️</span>Explore
+              <div class="act-cost">-10 ⚡</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Relationships -->
+        <div>
+          <div class="panel-title">💖 Relationships</div>
+          <div class="rel-track">
+            <div class="rel-row">
+              <span class="rel-name">👧 Maya</span>
+              <div class="rel-mini-bar"><div class="rel-mini-fill" id="relMaya" style="width:30%;background:var(--blush)"></div></div>
+              <span class="rel-num" id="relMayaNum">30</span>
+            </div>
+            <div class="rel-row">
+              <span class="rel-name">🎨 Leo</span>
+              <div class="rel-mini-bar"><div class="rel-mini-fill" id="relLeo" style="width:10%;background:var(--lav)"></div></div>
+              <span class="rel-num" id="relLeoNum">10</span>
+            </div>
+            <div class="rel-row">
+              <span class="rel-name">😄 Sam</span>
+              <div class="rel-mini-bar"><div class="rel-mini-fill" id="relSam" style="width:20%;background:var(--sage)"></div></div>
+              <span class="rel-num" id="relSamNum">20</span>
+            </div>
+            <div class="rel-row">
+              <span class="rel-name">🍵 Mrs. Chen</span>
+              <div class="rel-mini-bar"><div class="rel-mini-fill" id="relChen" style="width:40%;background:var(--peach)"></div></div>
+              <span class="rel-num" id="relChenNum">40</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sleep -->
+        <button class="sleep-btn" onclick="sleepDay()">🌙 Sleep & Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features" id="features">
+  <div class="feat-card">
+    <div class="icon">💬</div>
+    <h4>Branching Dialogue</h4>
+    <p>Every conversation has 2–3 choices. What you say changes your relationship — and what characters say back.</p>
+  </div>
+  <div class="feat-card">
+    <div class="icon">💖</div>
+    <h4>Relationship System</h4>
+    <p>Each NPC tracks your bond from 0–100. Higher scores unlock new conversation paths and surprises.</p>
+  </div>
+  <div class="feat-card">
+    <div class="icon">🎲</div>
+    <h4>Random Events</h4>
+    <p>Explore the town and discover surprises — NPC gifts, unexpected meetings, and little moments of joy.</p>
+  </div>
+  <div class="feat-card">
+    <div class="icon">🌙</div>
+    <h4>Day/Night Cycle</h4>
+    <p>The world shifts from morning to night. Sleep to save your progress and start fresh on a new day.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="showcase-footer">
+  <h2>Ready to Build This?</h2>
+  <p>🌸 Your Life Style · A Roblox Dev Project · Ship in 4 weeks</p>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">✨ Something happened!</div>
+
+<script>
+  const state = {
+    day: 1,
+    energy: 100,
+    timeIndex: 0, // 0=morning, 1=afternoon, 2=evening, 3=night
+    relationships: { maya: 30, leo: 10, sam: 20, chen: 40 },
+    dialogueStep: null,
+    currentNPC: null
+  };
+
+  const timeNames = ['🌅 Morning', '☀️ Afternoon', '🌆 Evening', '🌙 Night'];
+  const timeBgs = ['morning', 'afternoon', 'evening', 'night'];
+
+  const dialogues = {
+    maya: [
+      {
+        speaker: 'Maya', text: "Oh hey! I was just about to explore the cafe. What's up?",
+        choices: [
+          { text: "Let's hang out!", rel: 8, energy: -5, next: 'maya_a' },
+          { text: "I'm pretty tired…", rel: 2, energy: 0, next: 'maya_b' },
+          { text: "Tell me about yourself!", rel: 5, energy: -3, next: 'maya_c' }
+        ]
+      },
+      {
+        id: 'maya_a', speaker: 'Maya', text: "Yay! You're so fun to be around. I knew I liked you! 💛",
+        choices: [{ text: "You too, Maya!", rel: 5, energy: 0, next: null }]
+      },
+      {
+        id: 'maya_b', speaker: 'Maya', text: "Aw, go rest up! We can hang later. I'll save you a seat at the cafe 🌸",
+        choices: [{ text: "Thanks, Maya!", rel: 3, energy: 0, next: null }]
+      },
+      {
+        id: 'maya_c', speaker: 'Maya', text: "I love music, people, and really good tea. Oh and cats! Do you like cats?",
+        choices: [
+          { text: "I love cats!", rel: 10, energy: 0, next: null },
+          { text: "I'm more of a dog person.", rel: 4, energy: 0, next: null }
+        ]
+      }
+    ],
+    leo: [
+      {
+        speaker: 'Leo', text: "Oh… h-hey. I was just sketching. You can… look if you want.",
+        choices: [
+          { text: "Your art is amazing!", rel: 12, energy: -3, next: 'leo_a' },
+          { text: "What are you drawing?", rel: 6, energy: -2, next: 'leo_b' },
+          { text: "Cool. See you later.", rel: 1, energy: 0, next: null }
+        ]
+      },
+      {
+        id: 'leo_a', speaker: 'Leo', text: "R-really? I… thank you. Nobody usually notices. *quietly smiles*",
+        choices: [{ text: "I notice things that matter.", rel: 8, energy: 0, next: null }]
+      },
+      {
+        id: 'leo_b', speaker: 'Leo', text: "Just the town… I like capturing quiet moments before they disappear.",
+        choices: [
+          { text: "That's really beautiful.", rel: 10, energy: 0, next: null },
+          { text: "Makes sense.", rel: 3, energy: 0, next: null }
+        ]
+      }
+    ]
+  };
+
+  let currentScript = null;
+  let scriptIndex = 0;
+  let scriptMap = {};
+
+  // Build id map
+  Object.values(dialogues).forEach(arr => {
+    arr.forEach(node => {
+      if (node.id) scriptMap[node.id] = node;
+    });
+  });
+
+  function talkTo(npc) {
+    if (state.energy <= 0) { showNotif('😴 Too tired to chat! Get some rest first.'); return; }
+    state.currentNPC = npc;
+    currentScript = dialogues[npc];
+    scriptIndex = 0;
+    showNode(currentScript[0]);
+  }
+
+  function showNode(node) {
+    const box = document.getElementById('dialogueBox');
+    box.classList.remove('hidden');
+    document.getElementById('dlgSpeaker').textContent = node.speaker;
+    document.getElementById('dlgText').textContent = '';
+
+    // Typewriter
+    const text = node.text;
+    let i = 0;
+    const el = document.getElementById('dlgText');
+    clearInterval(window._typeTimer);
+    window._typeTimer = setInterval(() => {
+      el.textContent += text[i];
+      i++;
+      if (i >= text.length) clearInterval(window._typeTimer);
+    }, 28);
+
+    const choicesEl = document.getElementById('dlgChoices');
+    choicesEl.innerHTML = '';
+    node.choices.forEach(choice => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.textContent = choice.text;
+      btn.onclick = () => applyChoice(choice);
+      choicesEl.appendChild(btn);
+    });
+  }
+
+  function applyChoice(choice) {
+    // Apply effects
+    const npc = state.currentNPC;
+    if (npc === 'maya') {
+      state.relationships.maya = Math.min(100, Math.max(0, state.relationships.maya + choice.rel));
+      updateRel('Maya', state.relationships.maya);
+    } else if (npc === 'leo') {
+      state.relationships.leo = Math.min(100, Math.max(0, state.relationships.leo + choice.rel));
+      updateRel('Leo', state.relationships.leo);
+    }
+
+    state.energy = Math.max(0, state.energy + choice.energy);
+    updateEnergy();
+
+    if (choice.rel > 5) showNotif(`💖 ${npc === 'maya' ? 'Maya' : 'Leo'} likes you more! (+${choice.rel})`);
+
+    if (choice.next) {
+      const nextNode = scriptMap[choice.next];
+      if (nextNode) {
+        setTimeout(() => showNode(nextNode), 200);
+      }
+    } else {
+      setTimeout(() => {
+        document.getElementById('dialogueBox').classList.add('hidden');
+        advanceTime();
+      }, 500);
+    }
+  }
+
+  function updateRel(npc, val) {
+    const key = npc.toLowerCase() === 'mrs. chen' ? 'chen' : npc.toLowerCase();
+    document.getElementById('rel' + npc).style.width = val + '%';
+    document.getElementById('rel' + npc + 'Num').textContent = val;
+  }
+
+  function updateEnergy() {
+    const e = state.energy;
+    document.getElementById('energyFill').style.width = e + '%';
+    document.getElementById('energyNum').textContent = e;
+    // Disable activities
+    document.querySelectorAll('.act-btn').forEach(btn => {
+      const cost = parseInt(btn.querySelector('.act-cost').textContent);
+      if (cost < 0 && Math.abs(cost) > e) btn.disabled = true;
+      else btn.disabled = false;
+    });
+  }
+
+  function advanceTime() {
+    state.timeIndex = Math.min(3, state.timeIndex + 1);
+    updateTime();
+  }
+
+  function updateTime() {
+    const name = timeNames[state.timeIndex];
+    const bg = timeBgs[state.timeIndex];
+    document.getElementById('timeCard').textContent = name;
+    document.getElementById('panelTime').textContent = name;
+    document.getElementById('sceneBg').className = 'scene-bg ' + bg;
+
+    // Show/hide stars
+    const stars = document.querySelectorAll('.star');
+    stars.forEach(s => s.style.opacity = state.timeIndex === 3 ? '0.8' : '0');
+    const clouds = document.querySelectorAll('.cloud');
+    clouds.forEach(c => c.style.opacity = state.timeIndex === 3 ? '0' : '0.85');
+  }
+
+  function doActivity(type) {
+    const costs = { study: -20, hangout: -15, rest: 30, explore: -10 };
+    const msgs = {
+      study: '📚 You studied hard! Energy used.',
+      hangout: '💬 Fun time! You feel happier.',
+      rest: '😴 Refreshed! Energy restored.',
+      explore: '🗺️ You discovered something!'
+    };
+
+    const delta = costs[type];
+    const newEnergy = state.energy + delta;
+    if (newEnergy < 0) { showNotif('😴 Not enough energy!'); return; }
+
+    state.energy = Math.min(100, Math.max(0, newEnergy));
+    updateEnergy();
+    showNotif(msgs[type]);
+
+    // Random event on explore
+    if (type === 'explore' && Math.random() < 0.4) {
+      setTimeout(() => {
+        const events = [
+          "🎁 Maya left you a gift! Maya +5",
+          "🌧️ Surprise rain! You shared an umbrella with Leo. Leo +8",
+          "📝 A mystery note by your door… who left it?",
+          "☕ Mrs. Chen gave you tea. Mrs. Chen +6"
+        ];
+        showNotif(events[Math.floor(Math.random() * events.length)]);
+      }, 1500);
+    }
+
+    advanceTime();
+    document.getElementById('dialogueBox').classList.add('hidden');
+  }
+
+  function sleepDay() {
+    state.day++;
+    state.energy = 100;
+    state.timeIndex = 0;
+    document.getElementById('dayNum').textContent = state.day;
+    document.getElementById('panelDay').textContent = state.day;
+    document.getElementById('titleDay').textContent = state.day;
+    updateEnergy();
+    updateTime();
+    document.getElementById('dialogueBox').classList.add('hidden');
+    showNotif(`🌙 Day ${state.day - 1} complete! Good morning, Day ${state.day}! 🌸`);
+
+    // Level up if maya is high
+    if (state.relationships.maya >= 50) {
+      setTimeout(() => showNotif("💛 Maya: 'You're my best friend, you know that?'"), 2000);
+    }
+  }
+
+  function showNotif(msg) {
+    const n = document.getElementById('notif');
+    n.textContent = msg;
+    n.classList.add('show');
+    clearTimeout(window._notifTimer);
+    window._notifTimer = setTimeout(() => n.classList.remove('show'), 3200);
+  }
+
+  // Init
+  updateTime();
+  updateEnergy();
+</script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Life Style — Project Flowchart</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --blush: #F4A7B9;
+    --rose: #E07A9B;
+    --sage: #8DB596;
+    --mint: #C8E6C9;
+    --lavender: #C9B8E8;
+    --peach: #FFCBA4;
+    --gold: #F5C842;
+    --dark: #3D2B3D;
+    --muted: #7A6B7A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Dotted pattern background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, #e8d5e8 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 48px 20px 24px;
+  }
+
+  .title-badge {
+    display: inline-block;
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Pacifico', cursive;
+    font-size: 13px;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(28px, 5vw, 48px);
+    color: var(--dark);
+    line-height: 1.2;
+  }
+
+  h1 span { color: var(--rose); }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* Legend */
+  .legend {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 20px 32px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    background: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Main canvas area */
+  .canvas-wrap {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    overflow-x: auto;
+    padding: 20px;
+  }
+
+  .canvas {
+    position: relative;
+    width: 960px;
+    margin: 0 auto;
+    min-height: 1200px;
+  }
+
+  /* Nodes */
+  .node {
+    position: absolute;
+    border-radius: 18px;
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    z-index: 10;
+    border: 3px solid transparent;
+    min-width: 140px;
+  }
+
+  .node:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.16);
+    z-index: 20;
+  }
+
+  .node.start {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Pacifico', cursive;
+    font-size: 16px;
+    border-color: var(--blush);
+    padding: 18px 28px;
+  }
+
+  .node.phase1 {
+    background: #FFF0F5;
+    border-color: var(--blush);
+    color: var(--dark);
+  }
+
+  .node.phase2 {
+    background: #F0FFF4;
+    border-color: var(--sage);
+    color: var(--dark);
+  }
+
+  .node.phase3 {
+    background: #F5F0FF;
+    border-color: var(--lavender);
+    color: var(--dark);
+  }
+
+  .node.mechanic {
+    background: #FFFBF0;
+    border-color: var(--gold);
+    color: var(--dark);
+    font-size: 13px;
+  }
+
+  .node.output {
+    background: var(--rose);
+    color: white;
+    font-family: 'Pacifico', cursive;
+    font-size: 15px;
+  }
+
+  .node.decision {
+    background: var(--peach);
+    border-color: #E8935A;
+    color: var(--dark);
+    border-radius: 12px;
+    transform-origin: center;
+  }
+
+  .node.npc {
+    background: var(--lavender);
+    border-color: #9B7FD4;
+    color: var(--dark);
+    font-size: 13px;
+    border-radius: 50px;
+  }
+
+  .node-icon {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .phase-label {
+    position: absolute;
+    font-family: 'Pacifico', cursive;
+    font-size: 13px;
+    opacity: 0.5;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* SVG arrows overlay */
+  svg.arrows {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .arrow-line {
+    stroke-width: 2.5;
+    fill: none;
+    stroke-dasharray: 6 3;
+    animation: dashMove 1.5s linear infinite;
+  }
+
+  @keyframes dashMove {
+    to { stroke-dashoffset: -18; }
+  }
+
+  /* Tooltip */
+  .tooltip {
+    display: none;
+    position: fixed;
+    background: var(--dark);
+    color: var(--cream);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    max-width: 220px;
+    line-height: 1.5;
+    z-index: 1000;
+    pointer-events: none;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+  }
+
+  .tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    border: 7px solid transparent;
+    border-top-color: var(--dark);
+  }
+
+  /* Floating decorations */
+  .deco {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.18;
+    pointer-events: none;
+    animation: floatDeco 4s ease-in-out infinite;
+  }
+
+  @keyframes floatDeco {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(8deg); }
+  }
+
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .canvas { width: 700px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-badge">🌸 ROBLOX PROJECT</div>
+  <h1>Your Life Style <span>Flowchart</span></h1>
+  <p class="subtitle">Hover nodes to learn more · Follow the dashed arrows through the game loop</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#F4A7B9"></div> Phase 1 — Foundation</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#8DB596"></div> Phase 2 — Core Loop</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#C9B8E8"></div> Phase 3 — Polish</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#F5C842"></div> Mechanic / System</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#E07A9B"></div> Output / Ship</div>
+</div>
+
+<div class="canvas-wrap">
+  <div class="canvas" id="canvas">
+
+    <!-- Decorations -->
+    <div class="deco" style="top:80px;left:30px;animation-delay:0s">🌸</div>
+    <div class="deco" style="top:300px;right:40px;animation-delay:1s">☕</div>
+    <div class="deco" style="top:600px;left:20px;animation-delay:2s">✨</div>
+    <div class="deco" style="top:900px;right:30px;animation-delay:0.5s">💌</div>
+
+    <!-- Phase labels -->
+    <div class="phase-label" style="top:140px;left:8px;transform:rotate(-90deg)">PHASE 1</div>
+    <div class="phase-label" style="top:490px;left:8px;transform:rotate(-90deg)">PHASE 2</div>
+    <div class="phase-label" style="top:840px;left:8px;transform:rotate(-90deg)">PHASE 3</div>
+
+    <!-- START -->
+    <div class="node start" style="left:380px;top:20px;width:200px"
+      data-tip="Game starts! Player picks a name and begins their first day in Olivia's world.">
+      <span class="node-icon">🌅</span>
+      Game Start
+    </div>
+
+    <!-- PHASE 1 -->
+    <div class="node phase1" style="left:140px;top:150px;width:170px"
+      data-tip="Phase 1: Build the main menu — title screen, name entry, start button. First impression matters!">
+      <span class="node-icon">🏠</span>
+      Main Menu<br>+ Name Entry
+    </div>
+
+    <div class="node phase1" style="left:390px;top:150px;width:180px"
+      data-tip="Phase 1: One location (Home), day/night cycle driven by Roblox Lighting and a server tick timer.">
+      <span class="node-icon">🌙</span>
+      Home Location<br>+ Day Cycle
+    </div>
+
+    <div class="node phase1" style="left:650px;top:150px;width:170px"
+      data-tip="Phase 1: Maya — the first NPC. 3 dialogue trees, ProximityPrompt interaction, basic relationship delta.">
+      <span class="node-icon">👧</span>
+      NPC Maya<br>+ 3 Dialogues
+    </div>
+
+    <!-- DAY LOOP decision -->
+    <div class="node decision" style="left:355px;top:290px;width:250px"
+      data-tip="The core daily loop. Each day the player chooses activities, talks to NPCs, then sleeps to save progress.">
+      <span class="node-icon">🔄</span>
+      Daily Loop Begins
+    </div>
+
+    <!-- PHASE 2 — Activities -->
+    <div class="node phase2" style="left:60px;top:430px;width:155px"
+      data-tip="Study/Work: costs 20 energy, gives +5 mood boost. Unlocks new dialogue options with Mrs. Chen.">
+      <span class="node-icon">📚</span>
+      Study / Work
+    </div>
+
+    <div class="node phase2" style="left:240px;top:430px;width:155px"
+      data-tip="Hang Out: costs 15 energy, raises relationship with chosen NPC by 8–15 points.">
+      <span class="node-icon">💬</span>
+      Hang Out
+    </div>
+
+    <div class="node phase2" style="left:420px;top:430px;width:155px"
+      data-tip="Rest: +30 energy restored. No relationship change. Sometimes triggers a dream-sequence random event.">
+      <span class="node-icon">😴</span>
+      Rest
+    </div>
+
+    <div class="node phase2" style="left:600px;top:430px;width:155px"
+      data-tip="Explore the town! Costs 10 energy. Has a 30% chance to trigger a random event with any NPC.">
+      <span class="node-icon">🗺️</span>
+      Explore
+    </div>
+
+    <!-- MECHANIC LAYER -->
+    <div class="node mechanic" style="left:80px;top:580px;width:175px"
+      data-tip="Energy bar shown in HUD. Starts at 100 each day. When it hits 0, only Rest is available.">
+      <span class="node-icon">⚡</span>
+      Energy System<br>(0–100 bar)
+    </div>
+
+    <div class="node mechanic" style="left:290px;top:580px;width:185px"
+      data-tip="Each NPC has a 0–100 relationship score. Stored in DataStore. Unlocks new dialogue at 25/50/75/100.">
+      <span class="node-icon">💖</span>
+      Relationship<br>Meter Tracking
+    </div>
+
+    <div class="node mechanic" style="left:510px;top:580px;width:185px"
+      data-tip="ModuleScript dialogue tables. 2–3 choices per node. Choices affect relationship + energy simultaneously.">
+      <span class="node-icon">🌿</span>
+      Dialogue Tree<br>Engine
+    </div>
+
+    <div class="node mechanic" style="left:720px;top:580px;width:165px"
+      data-tip="DataStoreService saves: current day, energy, all relationship scores, and unlocked events per player.">
+      <span class="node-icon">💾</span>
+      Save / Load<br>(DataStore)
+    </div>
+
+    <!-- NPC ROSTER -->
+    <div class="node npc" style="left:60px;top:740px;width:130px"
+      data-tip="Maya: Friendly + outgoing. Loves compliments. Starting relationship: 30. Best friend archetype.">💛 Maya</div>
+    <div class="node npc" style="left:210px;top:740px;width:130px"
+      data-tip="Leo: Shy + creative. Likes quiet moments and art. Starting relationship: 10. Slow to open up.">💜 Leo</div>
+    <div class="node npc" style="left:360px;top:740px;width:130px"
+      data-tip="Sam: Funny + energetic. Loves jokes and adventures. Starting relationship: 20. Easy to befriend.">💚 Sam</div>
+    <div class="node npc" style="left:510px;top:740px;width:160px"
+      data-tip="Mrs. Chen: Wise mentor. Loves hard work and tea. Starting relationship: 40. Unlocks career hints.">🧡 Mrs. Chen</div>
+
+    <!-- PHASE 3 -->
+    <div class="node phase3" style="left:120px;top:870px;width:175px"
+      data-tip="Phase 3: Random events like NPC gift, NPC needs help, surprise weather. Dialog-only — no complex logic.">
+      <span class="node-icon">🎲</span>
+      Random Events<br>(3–5 types)
+    </div>
+
+    <div class="node phase3" style="left:340px;top:870px;width:185px"
+      data-tip="Phase 3: NPC preference system — some NPCs respond better to specific choices. Adds replay depth.">
+      <span class="node-icon">🎀</span>
+      NPC Preferences<br>System
+    </div>
+
+    <div class="node phase3" style="left:570px;top:870px;width:185px"
+      data-tip="Phase 3: Music, ambient cafe/home sounds, soft SFX on dialogue choice. Royalty-free from Roblox library.">
+      <span class="node-icon">🎵</span>
+      Music + Sound<br>Polish
+    </div>
+
+    <!-- SLEEP / END DAY -->
+    <div class="node decision" style="left:340px;top:1010px;width:280px"
+      data-tip="Player taps Sleep. DataStore saves all progress. Day counter increments. Cycle repeats next session!">
+      <span class="node-icon">🌙</span>
+      Sleep → Save → New Day
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="node output" style="left:360px;top:1130px;width:240px"
+      data-tip="🎉 Playable, polished Roblox game. Kids play 15-minute sessions. Relationships grow over multiple days. SHIPPED!">
+      <span class="node-icon">🚀</span>
+      Your Life Style — SHIPPED
+    </div>
+
+    <!-- SVG Arrows -->
+    <svg class="arrows" viewBox="0 0 960 1280" preserveAspectRatio="none">
+      <defs>
+        <marker id="arrBlush" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#F4A7B9"/>
+        </marker>
+        <marker id="arrSage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#8DB596"/>
+        </marker>
+        <marker id="arrGold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#F5C842"/>
+        </marker>
+        <marker id="arrLav" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#C9B8E8"/>
+        </marker>
+        <marker id="arrRose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#E07A9B"/>
+        </marker>
+      </defs>
+
+      <!-- Start → Phase 1 nodes -->
+      <path class="arrow-line" stroke="#F4A7B9" marker-end="url(#arrBlush)" d="M480,80 C480,110 225,120 225,150"/>
+      <path class="arrow-line" stroke="#F4A7B9" marker-end="url(#arrBlush)" d="M480,80 L480,150"/>
+      <path class="arrow-line" stroke="#F4A7B9" marker-end="url(#arrBlush)" d="M480,80 C480,110 735,120 735,150"/>
+
+      <!-- Phase 1 → Daily Loop -->
+      <path class="arrow-line" stroke="#F4A7B9" marker-end="url(#arrBlush)" d="M225,210 C225,260 480,270 480,290"/>
+      <path class="arrow-line" stroke="#F4A7B9" marker-end="url(#arrBlush)" d="M480,210 L480,290"/>
+      <path class="arrow-line" stroke="#F4A7B9" marker-end="url(#arrBlush)" d="M735,210 C735,260 480,270 480,290"/>
+
+      <!-- Daily Loop → Activities -->
+      <path class="arrow-line" stroke="#8DB596" marker-end="url(#arrSage)" d="M400,330 C400,380 138,410 138,430"/>
+      <path class="arrow-line" stroke="#8DB596" marker-end="url(#arrSage)" d="M440,330 C440,380 318,410 318,430"/>
+      <path class="arrow-line" stroke="#8DB596" marker-end="url(#arrSage)" d="M520,330 C520,380 498,410 498,430"/>
+      <path class="arrow-line" stroke="#8DB596" marker-end="url(#arrSage)" d="M560,330 C560,380 678,410 678,430"/>
+
+      <!-- Activities → Mechanics -->
+      <path class="arrow-line" stroke="#F5C842" marker-end="url(#arrGold)" d="M138,490 C138,535 168,560 168,580"/>
+      <path class="arrow-line" stroke="#F5C842" marker-end="url(#arrGold)" d="M318,490 L383,580"/>
+      <path class="arrow-line" stroke="#F5C842" marker-end="url(#arrGold)" d="M498,490 L603,580"/>
+      <path class="arrow-line" stroke="#F5C842" marker-end="url(#arrGold)" d="M678,490 C678,535 803,560 803,580"/>
+
+      <!-- Mechanics cross lines -->
+      <path class="arrow-line" stroke="#F5C842" marker-end="url(#arrGold)" d="M383,640 C383,680 168,700 168,720" opacity="0.5"/>
+      <path class="arrow-line" stroke="#F5C842" marker-end="url(#arrGold)" d="M603,640 C603,680 803,700 803,720" opacity="0.5"/>
+
+      <!-- Mechanics → NPC Roster -->
+      <path class="arrow-line" stroke="#C9B8E8" marker-end="url(#arrLav)" d="M168,640 C168,690 125,720 125,740"/>
+      <path class="arrow-line" stroke="#C9B8E8" marker-end="url(#arrLav)" d="M383,640 C383,690 275,720 275,740"/>
+      <path class="arrow-line" stroke="#C9B8E8" marker-end="url(#arrLav)" d="M603,640 C603,690 425,720 425,740"/>
+      <path class="arrow-line" stroke="#C9B8E8" marker-end="url(#arrLav)" d="M803,640 C803,690 590,720 590,740"/>
+
+      <!-- NPC Roster → Phase 3 -->
+      <path class="arrow-line" stroke="#C9B8E8" marker-end="url(#arrLav)" d="M125,780 C125,825 208,850 208,870"/>
+      <path class="arrow-line" stroke="#C9B8E8" marker-end="url(#arrLav)" d="M275,780 C275,825 433,850 433,870"/>
+      <path class="arrow-line" stroke="#C9B8E8" marker-end="url(#arrLav)" d="M425,780 C425,825 658,850 658,870"/>
+
+      <!-- Phase 3 → Sleep -->
+      <path class="arrow-line" stroke="#E07A9B" marker-end="url(#arrRose)" d="M208,930 C208,970 480,990 480,1010"/>
+      <path class="arrow-line" stroke="#E07A9B" marker-end="url(#arrRose)" d="M433,930 L480,1010"/>
+      <path class="arrow-line" stroke="#E07A9B" marker-end="url(#arrRose)" d="M658,930 C658,970 480,990 480,1010"/>
+
+      <!-- Sleep → Output -->
+      <path class="arrow-line" stroke="#E07A9B" marker-end="url(#arrRose)" d="M480,1060 L480,1130"/>
+
+      <!-- Loop back: sleep → daily loop (dashed thin) -->
+      <path stroke="#C9B8E8" stroke-width="1.5" fill="none" stroke-dasharray="5 5"
+        d="M590,1060 C850,1060 900,310 600,310" marker-end="url(#arrLav)" opacity="0.35"/>
+    </svg>
+
+  </div>
+</div>
+
+<footer>
+  🌸 Your Life Style · Roblox Dev Flowchart · Hover any node for details
+</footer>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+  const nodes = document.querySelectorAll('.node');
+  const tooltip = document.getElementById('tooltip');
+
+  nodes.forEach(node => {
+    node.addEventListener('mouseenter', (e) => {
+      const tip = node.dataset.tip;
+      if (!tip) return;
+      tooltip.textContent = tip;
+      tooltip.style.display = 'block';
+      positionTip(e);
+    });
+
+    node.addEventListener('mousemove', positionTip);
+
+    node.addEventListener('mouseleave', () => {
+      tooltip.style.display = 'none';
+    });
+  });
+
+  function positionTip(e) {
+    let x = e.clientX + 14;
+    let y = e.clientY - 10;
+    if (x + 240 > window.innerWidth) x = e.clientX - 240;
+    if (y < 10) y = 10;
+    tooltip.style.left = x + 'px';
+    tooltip.style.top = y + 'px';
+  }
+
+  // Staggered entrance animation
+  document.querySelectorAll('.node').forEach((n, i) => {
+    n.style.opacity = '0';
+    n.style.transform += ' translateY(16px)';
+    setTimeout(() => {
+      n.style.transition = 'opacity 0.4s, transform 0.4s';
+      n.style.opacity = '1';
+      n.style.transform = n.style.transform.replace(' translateY(16px)', '');
+    }, 80 + i * 40);
+  });
+</script>
+</body>
+</html>

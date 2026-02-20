@@ -9,6 +9,19 @@
 
 ---
 
+## 🖼️ Preview
+
+<!-- TODO: Add game screenshots or concept art here -->
+_[Game screenshots coming soon as development progresses!]_
+
+**What to expect:**
+- 🏡 Cozy town environment
+- 💬 NPC dialogue system
+- ❤️ Relationship tracking UI
+- ⚡ Energy management HUD
+
+---
+
 ## 📖 About
 
 **Your Life Style** is a lightweight, kid-friendly Roblox experience built around meaningful NPC dialogue, relationship-building, and daily routine. Players wake up, choose activities, talk to characters, and watch friendships grow — all in a relaxed 10–15 minute session.
@@ -176,6 +189,15 @@ Open `site/flowchart.html` to visualize the full project architecture.
 **Nice to Have:** Random events, achievements, background music, NPC gift system
 
 **Cut Entirely:** Inventory, crafting, combat, multiplayer, monetization, complex animations
+
+---
+
+## 🏷️ GitHub Topics
+
+**Recommended topics for this repository:**
+`roblox` `roblox-studio` `luau` `game-development` `npc-ai` `dialogue-system` `relationship-sim` `slice-of-life` `cozy-game` `kid-friendly`
+
+Add these topics via: **Settings** → **Topics** → Enter keywords
 
 ---
 

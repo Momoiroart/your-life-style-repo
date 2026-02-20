@@ -1,22 +1,30 @@
-# Your Life Style — .gitignore
+# Dependencies
+node_modules/
 
-# OS files
+# Build outputs
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
 .DS_Store
 Thumbs.db
 
-# Roblox Studio auto-generated
-*.rbxlx.lock
-*.rbxl.lock
-
-# Local editor config
-.vscode/
-.idea/
-
-# Node / build tools (if used for site)
-node_modules/
-dist/
-.env
-
-# Temporary files
-*.tmp
+# Logs
 *.log
+npm-debug.log*
+
+# Temp
+*.tmp
+.cache/
